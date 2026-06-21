@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Paged.js A4 + jsPDF Export</title>
+<!-- Paged.js -->
+<script src="libs/paged.polyfill.js" ></script>
+
+<!-- jsPDF -->
+<!--script src="libs/jspdf.umd.min.js"></script>
+<script src="libs/pdf-lib.min.js"></script>
+<script src="libs/html2canvas.min.js"></script-->
+<script>
+	const config = {config}
+</script>
+<script src="script.js"></script>
+<style>
+
+/* ===== PRINT / PAGED.JS SETUP ===== */
+@page {
+	size: 33cm 46.5cm;
+	margin: 4.6cm 4.1cm 4.1cm 4.6cm; /* top right bottom left */
+	orphans: 1;
+	widows:1
+}
+
+.work-content-container p,
+.work-content-container li,
+.work-content-container blockquote {
+	break-inside: auto;
+	orphans: 1;
+	widows: 1;
+}
+
+.work-content-container * {
+	font-size: 19pt;
+	text-align: justify;
+	line-height: 1.5;
+}
+
+
+.work-content-container .cover {
+	display: grid;
+	grid-template-rows: 1fr auto;
+
+	height: 36.86cm;
+}
+
+.break-before {
+	break-before: page;
+}
+
+.abbreviations td{
+	padding-right: 1cm;
+}
+
+.pagedjs_page_content:has(.cover){
+	border: 1px solid black;
+}
+
+.pagedjs_page *, .work-content-container *{
+	font-family: {myFont};
+}
+</style>
+</head>
+
+<body>
+
+
+<div id="content">
+  <div class="work-content-container">
+ {page_content}<p>Oi eu me chamo Gil <br> SOu programador</p>
+  </div>
+</div>
+
+<script>
+
+
+</script>
+
+</body>
+</html>
+</script>
+
+</body>
+</html>

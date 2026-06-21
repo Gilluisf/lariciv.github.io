@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lariciv — Formatação Académica Automática</title>
+
+  <!-- Materialize CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" />
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --purple-900: #1E0A45;
+      --purple-800: #2D1B5E;
+      --purple-700: #3D2680;
+      --purple-600: #5533A8;
+      --purple-500: #6C3FC5;
+      --purple-400: #8A62D8;
+      --purple-300: #B096EA;
+      --purple-100: #E8DFF9;
+      --purple-50:  #F3EFFE;
+      --lavender:   #C8B6F5;
+      --parchment:  #F8F6FF;
+      --text-dark:  #1A1A2E;
+      --text-mid:   #4A4468;
+      --text-light: #8880A8;
+      --white:      #FFFFFF;
+      --radius-sm:  8px;
+      --radius-md:  16px;
+      --radius-lg:  28px;
+    }
+
+    /* ─── RESET / BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .syne { font-family: 'Syne', sans-serif; }
+
+    /* ─── NAVBAR ─── */
+    nav.af-nav {
+      background: var(--purple-900);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(108,63,197,0.3);
+    }
+
+    nav.af-nav .brand-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      color: var(--white) !important;
+      padding-left: 1.5rem;
+    }
+
+    nav.af-nav .brand-logo span {
+      color: var(--lavender);
+    }
+
+    nav.af-nav ul a {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75) !important;
+      transition: color 0.2s;
+    }
+
+    nav.af-nav ul a:hover { color: var(--lavender) !important; }
+
+    .nav-cta-btn {
+      margin-top: 10px !important;
+      margin-right: 1rem !important;
+      background: var(--purple-500) !important;
+      border-radius: 50px !important;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      padding: 0 1.4rem !important;
+      height: 36px !important;
+      line-height: 36px !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+
+    .nav-cta-btn:hover {
+      background: var(--purple-400) !important;
+      transform: translateY(-1px);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(145deg, var(--purple-900) 0%, var(--purple-700) 55%, var(--purple-500) 100%);
+      padding: 7rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,182,245,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,63,197,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(200,182,245,0.15);
+      border: 1px solid rgba(200,182,245,0.3);
+      border-radius: 50px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--lavender);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.08;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .accent { color: var(--lavender); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    .btn-hero-primary {
+      background: var(--white) !important;
+      color: var(--purple-800) !important;
+      font-family: 'Syne', sans-serif !important;
+      font-weight: 700 !important;
+      font-size: 1rem !important;
+      border-radius: 50px !important;
+      padding: 0 2rem !important;
+      height: 52px !important;
+      line-height: 52px !important;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25) !important;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+
+    .btn-hero-primary:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3) !important;
+    }
+
+    .btn-hero-primary .material-icons {
+      font-size: 1.1rem;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .hero-secondary-link {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s;
+    }
+
+    .hero-secondary-link:hover { color: var(--lavender); }
+
+    /* ─── HERO MOCKUP ─── */
+    .hero-mockup-wrap {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding-top: 1rem;
+    }
+
+    .mockup-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(12px);
+      padding: 1.4rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .mockup-topbar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .mockup-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red    { background: #FF6058; }
+    .dot-yellow { background: #FFBD2E; }
+    .dot-green  { background: #28C840; }
+
+    .mockup-title-bar {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      height: 10px;
+      margin-left: 0.5rem;
+    }
+
+    .mockup-cover {
+      background: rgba(255,255,255,0.96);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .mc-uni {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--purple-700);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .mc-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .mc-sub {
+      font-size: 0.6rem;
+      color: var(--text-mid);
+      margin-bottom: 1rem;
+    }
+
+    .mc-divider {
+      height: 1px;
+      background: var(--purple-100);
+      margin: 0.6rem 0;
+    }
+
+    .mc-author-block { margin-top: 0.8rem; }
+
+    .mc-label {
+      font-size: 0.55rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.2rem;
+    }
+
+    .mc-name {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .mc-location {
+      font-size: 0.58rem;
+      color: var(--text-mid);
+      margin-top: 0.8rem;
+    }
+
+    .mc-badges {
+      display: flex;
+      gap: 0.4rem;
+      justify-content: center;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .mc-badge {
+      background: var(--purple-100);
+      color: var(--purple-700);
+      font-size: 0.5rem;
+      font-weight: 700;
+      border-radius: 50px;
+      padding: 0.15rem 0.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .mc-badge .material-icons { font-size: 0.65rem; }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--purple-50);
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--purple-100);
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--purple-600);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      font-weight: 500;
+      margin-top: 0.3rem;
+      display: block;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    .af-section {
+      padding: 6rem 0;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple-500);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── FEATURES GRID ─── */
+    .features-section {
+      background: var(--white);
+    }
+
+    .feature-card {
+      background: var(--parchment);
+      border: 1px solid var(--purple-100);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.8rem;
+      height: 100%;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      cursor: default;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(108,63,197,0.12);
+      border-color: var(--purple-300);
+    }
+
+    .feature-icon-wrap {
+      width: 52px; height: 52px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--purple-500), var(--purple-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .feature-icon-wrap .material-icons {
+      color: var(--white);
+      font-size: 1.5rem;
+    }
+
+    .feature-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .how-section {
+      background: var(--purple-900);
+    }
+
+    .how-section .section-title { color: var(--white); }
+    .how-section .section-eyebrow { color: var(--lavender); }
+    .how-section .section-lead { color: rgba(255,255,255,0.6); }
+
+    .step-row {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .step-row.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .step-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--purple-700);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 3rem;
+    }
+
+    .step-content h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .step-content p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* ─── OUTPUT PREVIEW (docx emphasis) ─── */
+    .output-section {
+      background: var(--parchment);
+    }
+
+    .docx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #1565C0;
+      color: white;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .docx-pill .material-icons { font-size: 1.1rem; }
+
+    .output-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .output-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--purple-100);
+      font-size: 0.95rem;
+      color: var(--text-mid);
+    }
+
+    .output-list li:last-child { border-bottom: none; }
+
+    .output-list li .material-icons {
+      color: var(--purple-500);
+      font-size: 1.1rem;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .output-list li strong { color: var(--text-dark); font-weight: 600; }
+
+    .doc-visual {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 60px rgba(108,63,197,0.15), 0 4px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .doc-toolbar {
+      background: #1565C0;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .doc-toolbar .material-icons { color: rgba(255,255,255,0.8); font-size: 1.1rem; }
+
+    .doc-toolbar-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .doc-body { padding: 2rem; }
+
+    .doc-cover-sim {
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .doc-cover-sim .ds-uni {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      letter-spacing: 0.06em;
+    }
+
+    .doc-cover-sim .ds-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin: 0.8rem 0 0.3rem;
+      line-height: 1.2;
+    }
+
+    .doc-cover-sim .ds-sub {
+      font-size: 0.6rem;
+      color: var(--text-mid);
+    }
+
+    .doc-rule {
+      height: 1px;
+      background: var(--purple-100);
+      margin: 1rem 0;
+    }
+
+    .doc-toc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.35rem;
+      gap: 0.5rem;
+    }
+
+    .doc-toc-row span:first-child {
+      font-size: 0.62rem;
+      color: var(--text-dark);
+    }
+
+    .doc-toc-dots {
+      flex: 1;
+      border-bottom: 1.5px dotted var(--purple-200, #c9b5f4);
+      margin: 0 0.4rem;
+      min-width: 20px;
+      height: 0;
+      align-self: baseline;
+      margin-bottom: 3px;
+    }
+
+    .doc-toc-row span:last-child {
+      font-size: 0.62rem;
+      color: var(--text-mid);
+    }
+
+    .doc-toc-label {
+      font-size: 0.55rem;
+      font-weight: 700;
+      color: var(--purple-500);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── PLATFORMS ─── */
+    .platform-section {
+      background: var(--white);
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .platform-item {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--purple-50);
+      border: 1px solid var(--purple-100);
+      transition: transform 0.2s;
+    }
+
+    .platform-item:hover { transform: translateY(-3px); }
+
+    .platform-item .material-icons {
+      font-size: 2.8rem;
+      color: var(--purple-500);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .platform-item h5 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .platform-item p {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      margin: 0;
+    }
+
+    /* ─── FINAL CTA ─── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--purple-800) 0%, var(--purple-600) 60%, var(--purple-400) 100%);
+      padding: 7rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .cta-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.65;
+      position: relative;
+    }
+
+    .btn-cta-main {
+      background: var(--white) !important;
+      color: var(--purple-800) !important;
+      font-family: 'Syne', sans-serif !important;
+      font-weight: 700 !important;
+      font-size: 1.05rem !important;
+      border-radius: 50px !important;
+      padding: 0 2.5rem !important;
+      height: 56px !important;
+      line-height: 56px !important;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+      position: relative;
+    }
+
+    .btn-cta-main:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 16px 50px rgba(0,0,0,0.35) !important;
+    }
+
+    .cta-note {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      position: relative;
+    }
+
+    /* ─── FOOTER ─── */
+    footer.af-footer {
+      background: var(--purple-900);
+      padding: 2.5rem 0;
+    }
+
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .footer-brand span { color: var(--lavender); }
+
+    .footer-tagline {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.3rem;
+    }
+
+    .footer-right {
+      text-align: right;
+    }
+
+    .footer-right p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      margin: 0.2rem 0;
+    }
+
+    /* ─── SCROLL ANIMATION ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .hero { padding: 5rem 0 3.5rem; }
+      .hero-mockup-wrap { justify-content: center; margin-top: 2.5rem; }
+      .platform-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .footer-right { text-align: left; margin-top: 1rem; }
+    }
+
+    @media (max-width: 992px) {
+      .hero-mockup-wrap { justify-content: center; margin-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="af-nav" role="navigation">
+    <div class="nav-wrapper container">
+      <a href="#" class="brand-logo">Lari<span>civ</span></a>
+      <a href="#" data-target="mobile-menu" class="sidenav-trigger">
+        <i class="material-icons">menu</i>
+      </a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down">
+        <li><a href="#funcionalidades">Funcionalidades</a></li>
+        <li><a href="#como-funciona">Como Funciona</a></li>
+        <li><a href="#plataformas">Plataformas</a></li>
+        <li>
+          <a href="app.html" class="btn waves-effect waves-light nav-cta-btn">
+            Criar Trabalho
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Mobile sidenav -->
+  <ul class="sidenav" id="mobile-menu" style="background: var(--purple-900);">
+    <li><a href="#funcionalidades" class="white-text">Funcionalidades</a></li>
+    <li><a href="#como-funciona" class="white-text">Como Funciona</a></li>
+    <li><a href="#plataformas" class="white-text">Plataformas</a></li>
+    <li>
+      <a href="app.html" class="btn waves-effect" style="margin: 1rem; background: var(--purple-500); border-radius: 50px;">
+        Criar Trabalho
+      </a>
+    </li>
+  </ul>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="container">
+      <div class="row valign-wrapper">
+        <div class="col s12 m12 l6">
+          <div class="hero-eyebrow">
+            <i class="material-icons" style="font-size: 0.85rem;">auto_awesome</i>
+            Formatação 100% automática
+          </div>
+          <h1>
+            Os teus trabalhos<br />
+            académicos, <span class="accent">prontos</span><br />
+            em minutos.
+          </h1>
+          <p class="hero-sub">
+            Esquece as regras de formatação. O Lariciv cria a capa, o sumário, as referências, a paginação e muito mais — de forma automática. Tu só escreves.
+          </p>
+          <div class="hero-actions">
+            <a href="app.html" class="btn waves-effect waves-light btn-hero-primary">
+              <i class="material-icons">edit_document</i>
+              Criar o meu trabalho
+            </a>
+            <a href="#como-funciona" class="hero-secondary-link">
+              Ver como funciona
+              <i class="material-icons" style="font-size: 1rem;">arrow_downward</i>
+            </a>
+          </div>
+        </div>
+        <div class="col s12 m12 l6 hero-mockup-wrap">
+          <div class="mockup-card">
+            <div class="mockup-topbar">
+              <div class="mockup-dot dot-red"></div>
+              <div class="mockup-dot dot-yellow"></div>
+              <div class="mockup-dot dot-green"></div>
+              <div class="mockup-title-bar"></div>
+            </div>
+            <div class="mockup-cover">
+              <div class="mc-uni">Universidade Licungo</div>
+              <div class="mc-title">Análise dos Impactos da Transformação Digital nas PMEs Angolanas</div>
+              <div class="mc-sub">Trabalho de Conclusão de Curso · Gestão de Empresas</div>
+              <div class="mc-divider"></div>
+              <div class="mc-author-block">
+                <div class="mc-label">Autor</div>
+                <div class="mc-name">Adilson Manuel da Costa</div>
+              </div>
+              <div class="mc-author-block">
+                <div class="mc-label">Orientador</div>
+                <div class="mc-name">Prof. Dr. João Sebastião</div>
+              </div>
+              <div class="mc-location">Luanda · 2026</div>
+              <div class="mc-badges">
+                <span class="mc-badge"><i class="material-icons">check</i> Capa gerada</span>
+                <span class="mc-badge"><i class="material-icons">check</i> Sumário automático</span>
+                <span class="mc-badge"><i class="material-icons">check</i> Paginação correta</span>
+                <span class="mc-badge"><i class="material-icons">check</i> Exportado .docx</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="row center-align" style="margin-bottom: 0;">
+        <div class="col s6 m3 stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Gratuito</span>
+        </div>
+        <div class="col s6 m3 stat-item">
+          <span class="stat-num">.docx</span>
+          <span class="stat-label">Formato compatível com Word</span>
+        </div>
+        <div class="col s6 m3 stat-item">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Plataformas (web, móvel, desktop)</span>
+        </div>
+        <div class="col s6 m3 stat-item">
+          <span class="stat-num">0</span>
+          <span class="stat-label">Formatação manual necessária</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── FEATURES ─── -->
+  <section class="af-section features-section" id="funcionalidades">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 m10 l7">
+          <p class="section-eyebrow">Funcionalidades</p>
+          <h2 class="section-title">Tudo o que precisas,<br />sem o trabalho chato.</h2>
+          <p class="section-lead">
+            O Lariciv trata da parte difícil para que te possas concentrar no conteúdo. Cada regra de formatação já está programada.
+          </p>
+        </div>
+      </div>
+      <div class="row">
+
+        <div class="col s12 m6 l4 reveal" style="transition-delay: 0s;">
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <i class="material-icons">credit_card</i>
+            </div>
+            <h4>Capa Automática</h4>
+            <p>Preenches o formulário e a capa é criada instantaneamente com alinhamento, tamanhos e espaçamentos corretos.</p>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4 reveal" style="transition-delay: 0.08s;">
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <i class="material-icons">format_list_numbered</i>
+            </div>
+            <h4>Sumário Inteligente</h4>
+            <p>O sumário é gerado automaticamente com os líderes de ponto e os números de página corretos. Atualiza-se sozinho.</p>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4 reveal" style="transition-delay: 0.16s;">
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <i class="material-icons">looks_one</i>
+            </div>
+            <h4>Numeração de Títulos</h4>
+            <p>Os capítulos e secções são numerados automaticamente na hierarquia certa. Nunca mais contes manualmente.</p>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4 reveal" style="transition-delay: 0s;">
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <i class="material-icons">menu_book</i>
+            </div>
+            <h4>Referências Ordenadas</h4>
+            <p>Adiciona as tuas referências bibliográficas e o sistema ordena-as automaticamente por ordem alfabética.</p>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4 reveal" style="transition-delay: 0.08s;">
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <i class="material-icons">format_quote</i>
+            </div>
+            <h4>Citações Longas Fáceis</h4>
+            <p>Para citações com mais de 3 linhas, o Lariciv aplica o recuo e a formatação correta com um clique.</p>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4 reveal" style="transition-delay: 0.16s;">
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <i class="material-icons">save</i>
+            </div>
+            <h4>Gravação Automática</h4>
+            <p>O teu trabalho é guardado automaticamente enquanto escreves. Nunca perdas uma linha do que escreveste.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section class="af-section how-section" id="como-funciona">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 m6">
+          <p class="section-eyebrow">Como Funciona</p>
+          <h2 class="section-title">De formulário a documento em 4 passos.</h2>
+          <p class="section-lead">
+            Não precisas de saber nada sobre formatação. O Lariciv guia-te do início ao fim.
+          </p>
+
+          <div class="step-row" data-step>
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <h4>Preenche os dados do trabalho</h4>
+              <p>Universidade, título, autor, orientador, curso, ano. O formulário é simples e rápido.</p>
+            </div>
+          </div>
+
+          <div class="step-row" data-step>
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <h4>Escreve o conteúdo</h4>
+              <p>Usa o editor para redigir os capítulos, introdução, desenvolvimento e conclusão com estilos de parágrafo prontos.</p>
+            </div>
+          </div>
+
+          <div class="step-row" data-step>
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <h4>Adiciona referências e citações</h4>
+              <p>Insere as fontes bibliográficas e as citações longas. A formatação aplica-se instantaneamente.</p>
+            </div>
+          </div>
+
+          <div class="step-row" data-step>
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <h4>Exporta o ficheiro .docx</h4>
+              <p>Com um clique, recebes o teu trabalho completo e pronto a entregar em formato Word (.docx).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6 hide-on-small-only" style="display: flex; align-items: center; justify-content: center; padding-top: 3rem;">
+          <!-- Decorative doc visual -->
+          <div class="doc-visual reveal">
+            <div class="doc-toolbar">
+              <i class="material-icons">description</i>
+              <span class="doc-toolbar-title">Trabalho_Final.docx</span>
+            </div>
+            <div class="doc-body">
+              <div class="doc-cover-sim">
+                <div class="ds-uni">Universidade Licungo<br />Faculdade de Ciências</div>
+                <div class="ds-title">Título do Trabalho Académico</div>
+                <div class="ds-sub">Monografia de Licenciatura</div>
+              </div>
+              <div class="doc-rule"></div>
+              <div class="doc-toc-label">Sumário</div>
+              <div class="doc-toc-row">
+                <span>1. Introdução</span>
+                <div class="doc-toc-dots"></div>
+                <span>3</span>
+              </div>
+              <div class="doc-toc-row">
+                <span>2. Revisão da Literatura</span>
+                <div class="doc-toc-dots"></div>
+                <span>7</span>
+              </div>
+              <div class="doc-toc-row">
+                <span>3. Metodologia</span>
+                <div class="doc-toc-dots"></div>
+                <span>15</span>
+              </div>
+              <div class="doc-toc-row">
+                <span>4. Resultados</span>
+                <div class="doc-toc-dots"></div>
+                <span>21</span>
+              </div>
+              <div class="doc-toc-row">
+                <span>5. Conclusão</span>
+                <div class="doc-toc-dots"></div>
+                <span>29</span>
+              </div>
+              <div class="doc-toc-row">
+                <span>Referências Bibliográficas</span>
+                <div class="doc-toc-dots"></div>
+                <span>32</span>
+              </div>
+              <div class="doc-rule"></div>
+              <div style="height: 4px; background: linear-gradient(90deg, var(--purple-500), var(--purple-300)); border-radius: 4px; margin-bottom: 0.5rem;"></div>
+              <div style="height: 4px; background: var(--purple-50); border-radius: 4px; margin-bottom: 0.5rem;"></div>
+              <div style="height: 4px; background: var(--purple-50); border-radius: 4px; width: 70%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── OUTPUT / DOCX ─── -->
+  <section class="af-section output-section" id="exportacao">
+    <div class="container">
+      <div class="row valign-wrapper">
+        <div class="col s12 m6 reveal">
+          <p class="section-eyebrow">Formato de Saída</p>
+          <h2 class="section-title">Exportado como ficheiro Word (.docx)</h2>
+          <p class="section-lead">
+            O teu trabalho é gerado num ficheiro <strong>.docx</strong> totalmente compatível com o Microsoft Word e outros editores. Podes editar, imprimir ou entregar diretamente.
+          </p>
+          <div class="docx-pill">
+            <i class="material-icons">description</i>
+            Formato .docx
+          </div>
+          <ul class="output-list">
+            <li>
+              <i class="material-icons">check_circle</i>
+              <span><strong>Compatível com Word, Google Docs, LibreOffice</strong> — abre em qualquer computador.</span>
+            </li>
+            <li>
+              <i class="material-icons">check_circle</i>
+              <span><strong>Pronto a imprimir e a entregar</strong> — formatação já verificada e aplicada.</span>
+            </li>
+            <li>
+              <i class="material-icons">check_circle</i>
+              <span><strong>Editável após exportação</strong> — podes fazer ajustes finais no Word se precisares.</span>
+            </li>
+            <li>
+              <i class="material-icons">check_circle</i>
+              <span><strong>Sem marcas de água ou limitações</strong> — o ficheiro é inteiramente teu.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="col s12 m6 center-align reveal" style="transition-delay: 0.15s; padding-top: 2rem;">
+          <div style="display: inline-block; position: relative;">
+            <div style="width: 160px; height: 200px; background: linear-gradient(160deg, #1565C0, #1976D2); border-radius: 12px 12px 4px 4px; box-shadow: 0 20px 60px rgba(21,101,192,0.35); margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <i class="material-icons" style="font-size: 3.5rem; color: white; margin-bottom: 0.5rem;">description</i>
+              <span style="font-family: 'Syne', sans-serif; font-weight: 800; color: white; font-size: 1.1rem; letter-spacing: 0.04em;">.DOCX</span>
+              <span style="font-size: 0.65rem; color: rgba(255,255,255,0.65); margin-top: 0.2rem;">Microsoft Word</span>
+            </div>
+            <div style="position: absolute; top: -12px; right: -12px; background: var(--purple-500); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(108,63,197,0.4);">
+              <i class="material-icons" style="color: white; font-size: 1.1rem;">download</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PLATFORMS ─── -->
+  <section class="af-section platform-section" id="plataformas">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 center-align">
+          <p class="section-eyebrow">Plataformas</p>
+          <h2 class="section-title">Usa onde quiseres.</h2>
+          <p class="section-lead" style="margin: 0 auto 3rem;">
+            O Lariciv funciona no browser — não precisas instalar nada. Disponível em todos os teus dispositivos.
+          </p>
+        </div>
+      </div>
+      <div class="platform-grid reveal">
+        <div class="platform-item">
+          <i class="material-icons">computer</i>
+          <h5>Desktop</h5>
+          <p>Experiência completa no computador. Ideal para trabalhos longos.</p>
+        </div>
+        <div class="platform-item">
+          <i class="material-icons">phone_android</i>
+          <h5>Telemóvel</h5>
+          <p>Acede e edita os teus trabalhos diretamente do teu Android.</p>
+        </div>
+        <div class="platform-item">
+          <i class="material-icons">tablet_android</i>
+          <h5>Tablet</h5>
+          <p>Interface adaptada para ecrãs maiores — perfeito para redigir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FINAL CTA ─── -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Pronto para começar<br />o teu trabalho?</h2>
+      <p>
+        É gratuito, sem registo, sem instalação. Entra, preenche os dados e o teu trabalho académico começa a tomar forma.
+      </p>
+      <a href="app.html" class="btn waves-effect waves-light btn-cta-main">
+        <i class="material-icons">edit_document</i>
+        Criar o meu trabalho agora
+      </a>
+      <p class="cta-note">Grátis · Sem registo necessário · Ficheiro .docx</p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="af-footer">
+    <div class="container">
+      <div class="row valign-wrapper" style="margin-bottom: 0;">
+        <div class="col s12 m6">
+          <div class="footer-brand">Lari<span>civ</span></div>
+          <div class="footer-tagline">Formatação académica automática · Universidade Licungo</div>
+        </div>
+        <div class="col s12 m6 footer-right">
+          <p>© 2026 Lariciv. Todos os direitos reservados.</p>
+          <p>
+            <a href="termos.html" style="color: rgba(255,255,255,0.35); font-size: 0.8rem;">Termos de Utilização</a>
+            &nbsp;·&nbsp;
+            <a href="privacidade.html" style="color: rgba(255,255,255,0.35); font-size: 0.8rem;">Privacidade</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+  <script>
+    // Init sidenav
+    document.addEventListener('DOMContentLoaded', function () {
+      M.Sidenav.init(document.querySelectorAll('.sidenav'));
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal, [data-step]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const delay = el.dataset.step !== undefined
+            ? Array.from(document.querySelectorAll('[data-step]')).indexOf(el) * 120
+            : 0;
+          setTimeout(() => {
+            el.classList.add('visible');
+          }, delay);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
